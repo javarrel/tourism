@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderlux — Explore The World With Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Wanderlux</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#destinations" class="nav-link">Destinations</a></li>
+        <li><a href="#packages" class="nav-link">Packages</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span class="theme-icon">◐</span>
+        </button>
+        <a href="#packages" class="nav-cta">Book Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="hero-particles" id="particles"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Curated Travel Experiences Since 2008</p>
+      <h1 class="hero-headline reveal">
+        <span class="line">Explore the</span>
+        <span class="line italic">World</span>
+        <span class="line">With Us</span>
+      </h1>
+      <p class="hero-sub reveal">Crafting bespoke journeys to the world's most extraordinary destinations. Your adventure begins with a single step.</p>
+      <div class="hero-actions reveal">
+        <a href="#packages" class="btn-primary">Book Your Journey</a>
+        <a href="#destinations" class="btn-ghost">Discover Places</a>
+      </div>
+    </div>
+    <div class="hero-search reveal">
+      <div class="search-bar">
+        <div class="search-field">
+          <label>Where to?</label>
+          <input type="text" id="searchInput" placeholder="Search destinations..." />
+        </div>
+        <div class="search-field">
+          <label>When?</label>
+          <input type="date" />
+        </div>
+        <div class="search-field">
+          <label>Travelers</label>
+          <select>
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>Family (3+)</option>
+            <option>Group (8+)</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="searchDestinations()">Search</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="stat"><span class="stat-num" data-target="15000">0</span><span class="stat-plus">+</span><p>Happy Travelers</p></div>
+    <div class="stat"><span class="stat-num" data-target="120">0</span><span class="stat-plus">+</span><p>Destinations</p></div>
+    <div class="stat"><span class="stat-num" data-target="16">0</span><span class="stat-plus"></span><p>Years Experience</p></div>
+    <div class="stat"><span class="stat-num" data-target="98">0</span><span class="stat-plus">%</span><p>Satisfaction Rate</p></div>
+  </div>
+
+  <!-- DESTINATIONS -->
+  <section class="destinations section" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Where Will You Go?</p>
+        <h2 class="section-title">Popular <em>Destinations</em></h2>
+        <p class="section-desc">Handpicked escapes from lush rainforests to ancient ruins — each destination tells its own story.</p>
+      </div>
+      <div class="dest-grid" id="destGrid">
+        <div class="dest-card reveal-card" data-name="Santorini">
+          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80')"></div>
+          <div class="dest-badge">Europe</div>
+          <div class="dest-info">
+            <h3>Santorini, Greece</h3>
+            <p>Whitewashed cliffs, sapphire domes, and sunsets that defy imagination. A lover's paradise above the Aegean.</p>
+            <div class="dest-meta">
+              <span>⭐ 4.9</span>
+              <span>From $1,299</span>
+            </div>
+            <button class="btn-card" onclick="openModal('Santorini, Greece','Whitewashed cliffs, sapphire domes, and sunsets that defy imagination. A lover\'s paradise above the Aegean Sea, Santorini offers volcanic beaches, fine dining, and world-class wines.','$1,299','7 Days','https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80')">View Details</button>
+          </div>
+        </div>
+        <div class="dest-card reveal-card" data-name="Kyoto">
+          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80')"></div>
+          <div class="dest-badge">Asia</div>
+          <div class="dest-info">
+            <h3>Kyoto, Japan</h3>
+            <p>Ancient temples draped in cherry blossoms, geisha lanes at dusk, and tranquil Zen gardens await.</p>
+            <div class="dest-meta">
+              <span>⭐ 4.8</span>
+              <span>From $1,599</span>
+            </div>
+            <button class="btn-card" onclick="openModal('Kyoto, Japan','Ancient temples draped in cherry blossoms, geisha lanes at dusk, and tranquil Zen gardens. Kyoto is Japan\'s soul — a city where every corner reveals centuries of tradition.','$1,599','9 Days','https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80')">View Details</button>
+          </div>
+        </div>
+        <div class="dest-card reveal-card" data-name="Bali">
+          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80')"></div>
+          <div class="dest-badge">Asia</div>
+          <div class="dest-info">
+            <h3>Bali, Indonesia</h3>
+            <p>Sacred rice terraces, mystical temples, volcanic peaks, and the world's most spiritual sunsets.</p>
+            <div class="dest-meta">
+              <span>⭐ 4.7</span>
+              <span>From $899</span>
+            </div>
+            <button class="btn-card" onclick="openModal('Bali, Indonesia','Sacred rice terraces, mystical temples, volcanic peaks, and the world\'s most spiritual sunsets. Bali is an island of gods — vibrant, lush, and endlessly beautiful.','$899','8 Days','https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80')">View Details</button>
+          </div>
+        </div>
+        <div class="dest-card reveal-card" data-name="Patagonia">
+          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80')"></div>
+          <div class="dest-badge">Americas</div>
+          <div class="dest-info">
+            <h3>Patagonia, Chile</h3>
+            <p>Glaciers crashing into turquoise lakes, granite spires piercing storm clouds, wild and untamed.</p>
+            <div class="dest-meta">
+              <span>⭐ 4.9</span>
+              <span>From $2,199</span>
+            </div>
+            <button class="btn-card" onclick="openModal('Patagonia, Chile','Glaciers crashing into turquoise lakes, granite spires piercing storm clouds. Patagonia is raw, untamed wilderness at the edge of the earth — for those who dare to explore.','$2,199','12 Days','https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80')">View Details</button>
+          </div>
+        </div>
+        <div class="dest-card reveal-card" data-name="Marrakech">
+          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=600&q=80')"></div>
+          <div class="dest-badge">Africa</div>
+          <div class="dest-info">
+            <h3>Marrakech, Morocco</h3>
+            <p>A sensory labyrinth of spice-filled souks, mosaic palaces, and vibrant Jemaa el-Fna nights.</p>
+            <div class="dest-meta">
+              <span>⭐ 4.6</span>
+              <span>From $1,099</span>
+            </div>
+            <button class="btn-card" onclick="openModal('Marrakech, Morocco','A sensory labyrinth of spice-filled souks, mosaic palaces, and vibrant Jemaa el-Fna nights. Marrakech is a city that ignites every sense and lingers in memory forever.','$1,099','6 Days','https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80')">View Details</button>
+          </div>
+        </div>
+        <div class="dest-card reveal-card" data-name="Amalfi">
+          <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1534430480872-3498386e7856?w=600&q=80')"></div>
+          <div class="dest-badge">Europe</div>
+          <div class="dest-info">
+            <h3>Amalfi Coast, Italy</h3>
+            <p>Pastel villages cascading down cliffsides, crystal waters, limoncello at sunset — la dolce vita.</p>
+            <div class="dest-meta">
+              <span>⭐ 4.8</span>
+              <span>From $1,799</span>
+            </div>
+            <button class="btn-card" onclick="openModal('Amalfi Coast, Italy','Pastel villages cascading down cliffsides, crystal waters, limoncello at sunset. The Amalfi Coast is a UNESCO wonder — la dolce vita at its most dramatic and beautiful.','$1,799','8 Days','https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&q=80')">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="packages section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Travel Your Way</p>
+        <h2 class="section-title">Our <em>Packages</em></h2>
+        <p class="section-desc">Every journey is personal. Choose a package crafted for your pace, passion, and budget.</p>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg-card reveal-card">
+          <div class="pkg-tag">Essentials</div>
+          <h3 class="pkg-name">Explorer</h3>
+          <div class="pkg-price"><sup>$</sup>799<span>/person</span></div>
+          <p class="pkg-duration">⏱ 5 Days · 4 Nights</p>
+          <ul class="pkg-features">
+            <li>✦ Return flights included</li>
+            <li>✦ 3-star hotel accommodation</li>
+            <li>✦ Daily breakfast</li>
+            <li>✦ Airport transfers</li>
+            <li>✦ City walking tour</li>
+          </ul>
+          <button class="btn-pkg" onclick="openBooking('Explorer Package','$799')">Book Now</button>
+        </div>
+        <div class="pkg-card featured reveal-card">
+          <div class="pkg-tag">Most Popular</div>
+          <h3 class="pkg-name">Voyager</h3>
+          <div class="pkg-price"><sup>$</sup>1,499<span>/person</span></div>
+          <p class="pkg-duration">⏱ 10 Days · 9 Nights</p>
+          <ul class="pkg-features">
+            <li>✦ Business class flights</li>
+            <li>✦ 5-star hotel & resort</li>
+            <li>✦ All meals included</li>
+            <li>✦ Private airport transfers</li>
+            <li>✦ Guided excursions (3)</li>
+            <li>✦ Travel insurance</li>
+            <li>✦ Dedicated tour guide</li>
+          </ul>
+          <button class="btn-pkg" onclick="openBooking('Voyager Package','$1,499')">Book Now</button>
+        </div>
+        <div class="pkg-card reveal-card">
+          <div class="pkg-tag">Premium</div>
+          <h3 class="pkg-name">Luminary</h3>
+          <div class="pkg-price"><sup>$</sup>2,999<span>/person</span></div>
+          <p class="pkg-duration">⏱ 15 Days · 14 Nights</p>
+          <ul class="pkg-features">
+            <li>✦ First class flights</li>
+            <li>✦ Luxury villa / suite</li>
+            <li>✦ Private chef & cuisine</li>
+            <li>✦ Helicopter transfers</li>
+            <li>✦ Unlimited excursions</li>
+            <li>✦ Premium travel insurance</li>
+            <li>✦ 24/7 concierge</li>
+          </ul>
+          <button class="btn-pkg" onclick="openBooking('Luminary Package','$2,999')">Book Now</button>
+        </div>
+        <div class="pkg-card reveal-card">
+          <div class="pkg-tag">Family</div>
+          <h3 class="pkg-name">Family Quest</h3>
+          <div class="pkg-price"><sup>$</sup>3,499<span>/family</span></div>
+          <p class="pkg-duration">⏱ 12 Days · 11 Nights</p>
+          <ul class="pkg-features">
+            <li>✦ Economy class (4 pax)</li>
+            <li>✦ Family resort stay</li>
+            <li>✦ Kids activities included</li>
+            <li>✦ Family transfers</li>
+            <li>✦ Theme park access</li>
+            <li>✦ Family travel insurance</li>
+          </ul>
+          <button class="btn-pkg" onclick="openBooking('Family Quest Package','$3,499')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Through the Lens</p>
+        <h2 class="section-title">Our <em>Gallery</em></h2>
+        <p class="section-desc">A visual journey through some of the world's most breathtaking places.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item tall reveal-card">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Mountain peaks" loading="lazy" />
+          <div class="gallery-overlay"><span>Swiss Alps</span></div>
+        </div>
+        <div class="gallery-item reveal-card">
+          <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=500&q=80" alt="Tropical beach" loading="lazy" />
+          <div class="gallery-overlay"><span>Maldives</span></div>
+        </div>
+        <div class="gallery-item reveal-card">
+          <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500&q=80" alt="India" loading="lazy" />
+          <div class="gallery-overlay"><span>Taj Mahal, India</span></div>
+        </div>
+        <div class="gallery-item wide reveal-card">
+          <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700&q=80" alt="Aurora borealis" loading="lazy" />
+          <div class="gallery-overlay"><span>Northern Lights, Norway</span></div>
+        </div>
+        <div class="gallery-item reveal-card">
+          <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&q=80" alt="Paris" loading="lazy" />
+          <div class="gallery-overlay"><span>Paris, France</span></div>
+        </div>
+        <div class="gallery-item reveal-card">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=80" alt="Dubai" loading="lazy" />
+          <div class="gallery-overlay"><span>Dubai, UAE</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="container about-container">
+      <div class="about-visual reveal">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=600&q=80" alt="Travel team" />
+          <div class="about-badge-float">
+            <span class="big">16</span>
+            <span class="small">Years of Excellence</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <p class="eyebrow">Who We Are</p>
+        <h2 class="section-title">A Journey <em>Crafted</em><br>For You</h2>
+        <p class="about-text">Wanderlux was born from a single belief: that travel is not just movement through space — it's transformation of the soul. Since 2008, we've guided over 15,000 travelers to their dream destinations, curating experiences that are as personal as they are extraordinary.</p>
+        <p class="about-text">Our team of seasoned explorers, local experts, and passionate storytellers work together to ensure every trip exceeds expectations — from the first inquiry to the final farewell.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="feat-icon">🧭</div>
+            <div>
+              <h4>Expert Tour Guides</h4>
+              <p>Local experts fluent in culture, history, and hidden gems.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">🏨</div>
+            <div>
+              <h4>Premium Hotel Booking</h4>
+              <p>Handpicked stays from boutique escapes to five-star resorts.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">🏔️</div>
+            <div>
+              <h4>Adventure Trips</h4>
+              <p>From glacier hikes to deep jungle expeditions — curated thrills.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">✈️</div>
+            <div>
+              <h4>Seamless Travel</h4>
+              <p>End-to-end logistics handled so you can focus on the journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Real Stories</p>
+        <h2 class="section-title">What Travelers <em>Say</em></h2>
+      </div>
+      <div class="testi-wrapper">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Wanderlux turned our anniversary trip to Santorini into pure magic. Every detail was flawlessly arranged — the private villa, the sunset cruise, even a surprise candlelit dinner on the cliff. Absolute perfection."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/60?img=47" alt="Sarah" />
+              <div>
+                <strong>Sarah Mitchell</strong>
+                <span>Santorini, Greece</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"As a solo traveler, I was nervous about Japan. Wanderlux gave me complete confidence — my guide Kenji was phenomenal, and every ryokan they chose was a treasure. I felt like a local, not a tourist."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/60?img=32" alt="Marco" />
+              <div>
+                <strong>Marco Deluca</strong>
+                <span>Kyoto, Japan</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Our family Bali trip was the best holiday we've ever had. The kids were enchanted, my husband and I finally relaxed. The team's attention to detail and genuine care made it feel tailor-made. We'll be back!"</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/60?img=25" alt="Priya" />
+              <div>
+                <strong>Priya Sharma</strong>
+                <span>Bali, Indonesia</span>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Patagonia with Wanderlux was an expedition of a lifetime. The logistics alone would have taken months to plan. They handled everything — and threw in surprises we never expected. Life-changing."</p>
+            <div class="testi-author">
+              <img src="https://i.pravatar.cc/60?img=12" alt="James" />
+              <div>
+                <strong>James Alderton</strong>
+                <span>Patagonia, Chile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-controls">
+          <button class="testi-btn" id="prevBtn" onclick="slideTestimonial(-1)">←</button>
+          <div class="testi-dots" id="testiDots"></div>
+          <button class="testi-btn" id="nextBtn" onclick="slideTestimonial(1)">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact section" id="contact">
+    <div class="container contact-container">
+      <div class="contact-info reveal">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="section-title">Let's Plan Your<br><em>Dream Trip</em></h2>
+        <p class="contact-text">Whether you have a destination in mind or just a feeling, we'll help you shape it into an unforgettable journey.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="ci-icon">📍</span>
+            <div>
+              <strong>Visit Us</strong>
+              <span>88 Travel Lane, Manila, Philippines</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📞</span>
+            <div>
+              <strong>Call Us</strong>
+              <span>+63 912 345 6789</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">✉️</span>
+            <div>
+              <strong>Email Us</strong>
+              <span>hello@wanderlux.travel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal">
+        <form class="contact-form" onsubmit="handleForm(event)">
+          <h3>Send a Message</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="Trip inquiry, package info..." />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell us about your dream destination..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full">Send Message ✦</button>
+        </form>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d123988.47095820388!2d120.9842195!3d14.5990246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397ca03571ec38b%3A0x69d1d9cc0c34a887!2sManila%2C%20Metro%20Manila%2C%20Philippines!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo"><span class="logo-icon">✦</span><span class="logo-text">Wanderlux</span></a>
+        <p>Crafting extraordinary journeys to the world's most magnificent destinations since 2008.</p>
+        <div class="social-links">
+          <a href="#" class="social" aria-label="Facebook">f</a>
+          <a href="#" class="social" aria-label="Instagram">📷</a>
+          <a href="#" class="social" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social" aria-label="YouTube">▶</a>
+          <a href="#" class="social" aria-label="Pinterest">𝐏</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="#">Santorini, Greece</a></li>
+          <li><a href="#">Kyoto, Japan</a></li>
+          <li><a href="#">Bali, Indonesia</a></li>
+          <li><a href="#">Patagonia, Chile</a></li>
+          <li><a href="#">Marrakech, Morocco</a></li>
+          <li><a href="#">Amalfi Coast, Italy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe for travel inspiration and exclusive deals.</p>
+        <div class="newsletter">
+          <input type="email" placeholder="your@email.com" />
+          <button>→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Wanderlux Travel. All Rights Reserved. John Varrel Magbanua</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DESTINATION MODAL -->
+  <div class="modal-overlay" id="destModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-img" id="modalImg"></div>
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <div class="modal-meta">
+          <span id="modalPrice"></span>
+          <span id="modalDur"></span>
+        </div>
+        <button class="btn-primary" onclick="closeModal(); openBooking(document.getElementById('modalTitle').textContent, document.getElementById('modalPrice').textContent)">Book This Destination</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-overlay" id="bookModal">
+    <div class="modal-box booking-modal">
+      <button class="modal-close" onclick="closeBooking()">✕</button>
+      <div class="modal-body">
+        <h2>Reserve Your Journey</h2>
+        <p id="bookingTitle" class="booking-subtitle"></p>
+        <form onsubmit="confirmBooking(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Travel Date</label>
+              <input type="date" required />
+            </div>
+            <div class="form-group">
+              <label>Number of Travelers</label>
+              <select>
+                <option>1</option><option>2</option><option>3</option><option>4+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Special Requests</label>
+            <textarea rows="3" placeholder="Dietary needs, anniversaries, accessibility..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary full">Confirm Booking ✦</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
